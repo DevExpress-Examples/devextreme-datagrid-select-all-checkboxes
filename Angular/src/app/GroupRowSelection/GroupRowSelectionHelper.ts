@@ -58,14 +58,14 @@ export default class GroupSelectionHelper {
         if (isItemsArray(data)) {
           this.groupChildKeys[checkBoxId] = data.map((d) => this.grid.keyOf(d));
           this.getSelectedKeys(this.grid).then((selectedKeys) => {
-            const checkedState: boolean | undefined = this.areKeysSelected(this.groupChildKeys[checkBoxId], selectedKeys);
+            const checkedState: boolean | null = this.areKeysSelected(this.groupChildKeys[checkBoxId], selectedKeys);
             arg.component.setCheckedState(checkedState);
           }).catch(() => {});
         }
       }).catch(() => {});
     } else {
       this.getSelectedKeys(this.grid).then((selectedKeys) => {
-        const checkedState: boolean | undefined = this.areKeysSelected(this.groupChildKeys[checkBoxId], selectedKeys);
+        const checkedState: boolean | null = this.areKeysSelected(this.groupChildKeys[checkBoxId], selectedKeys);
         arg.component.setCheckedState(checkedState);
       }).catch(() => {});
     }
@@ -106,12 +106,12 @@ export default class GroupSelectionHelper {
     }
   }
 
-  areKeysSelected(keysToCheck: any[], selectedKeys: any[]): boolean | undefined {
+  areKeysSelected(keysToCheck: any[], selectedKeys: any[]): boolean | null {
     if (selectedKeys.length == 0) { return false; }
     const intersectionCount = keysToCheck.filter((k) => selectedKeys.includes(k)).length;
     if (intersectionCount === 0) { return false; }
     if (intersectionCount === keysToCheck.length) { return true; }
-    return undefined;
+    return null;
   }
 
   getChildRowKeys(grid: dxDataGrid, groupRowKey: string[]): any[] {

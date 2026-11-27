@@ -25,7 +25,7 @@ export class GroupRowComponent implements AfterViewInit {
 
   isLoading = true;
 
-  checked: boolean | undefined = false;
+  checked: boolean | null = false;
 
   childKeys!: any[];
 
@@ -48,7 +48,7 @@ export class GroupRowComponent implements AfterViewInit {
     }
   }
 
-  public setCheckedState(value: boolean | undefined): void {
+  public setCheckedState(value: boolean | null): void {
     this.checked = value;
     this.isLoading = false;
   }
